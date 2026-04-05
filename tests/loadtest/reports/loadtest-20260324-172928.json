@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-03-24T17:29:28.262089Z",
+  "config": {
+    "BaseURL": "http://localhost:8081",
+    "RPS": 100,
+    "Duration": 30000000000,
+    "WarmupRPS": 20,
+    "WarmupDuration": 10000000000,
+    "Rooms": 50,
+    "Users": 1000,
+    "RandomDays": 30,
+    "RequestTimeout": 3000000000,
+    "MaxConnections": 512,
+    "Workers": 32,
+    "MaxWorkers": 512,
+    "KeepAlive": true,
+    "BurstFactor": 1,
+    "BurstPeriod": 15000000000,
+    "SuccessRateTarget": 0.999,
+    "P95LatencyThreshold": 200000000,
+    "ReportDir": "tests/loadtest/reports",
+    "JSONReportPath": "tests/loadtest/reports/loadtest-20260324-172928.json",
+    "HistogramPath": "tests/loadtest/reports/loadtest-20260324-172928.hist.txt",
+    "Token": "",
+    "DummyRole": "user",
+    "Seed": 1774373368262089000
+  },
+  "runtime": {
+    "rooms": 50,
+    "users": 1000
+  },
+  "warmup": {
+    "name": "warmup",
+    "duration": 10000000000,
+    "target_rps": 20,
+    "actual_rps": 20.100553268985013,
+    "success_rate": 1,
+    "failure_rate": 0,
+    "p50_latency": 3829028,
+    "p95_latency": 5028333,
+    "p99_latency": 6217478,
+    "request_count": 200,
+    "status_codes": {
+      "200": 200
+    }
+  },
+  "main": {
+    "name": "main",
+    "duration": 30000000000,
+    "target_rps": 100,
+    "actual_rps": 100.0340561776171,
+    "success_rate": 1,
+    "failure_rate": 0,
+    "p50_latency": 2876460,
+    "p95_latency": 3767960,
+    "p99_latency": 5419588,
+    "request_count": 3000,
+    "status_codes": {
+      "200": 3000
+    }
+  },
+  "sla": {
+    "success_rate_target": 0.999,
+    "p95_threshold": 200000000,
+    "success_rate_ok": true,
+    "p95_latency_ok": true,
+    "passed": true
+  }
+}

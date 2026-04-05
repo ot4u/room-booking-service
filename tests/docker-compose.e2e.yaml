@@ -1,0 +1,46 @@
+services:
+  room-booking-service:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: room-booking-service-test
+    ports:
+      - "8081:8080"
+    environment:
+      DB_HOST: postgres-test
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: password
+      DB_NAME: room_booking_test
+      SERVER_PORT: 8080
+      LOG_LEVEL: info
+      JWT_SECRET: test-jwt-secret
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+    networks:
+      - internal-test
+
+  postgres-test:
+    image: postgres:15
+    container_name: postgres-test
+    ports:
+      - "5433:5432" 
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: room_booking_test
+    tmpfs:
+      - /var/lib/postgresql/data 
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d room_booking_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - internal-test
+
+networks:
+  internal-test:
+    driver: bridge
